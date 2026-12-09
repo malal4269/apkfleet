@@ -1,0 +1,29 @@
+# APKs are never committed - they are someone's payload, often large,
+# and often not redistributable.
+*.apk
+*.aab
+*.apks
+
+# Fleet records contain device serial numbers.
+inventory.csv
+*.csv
+
+# Run output
+*.log
+check.log
+
+# Your actual install order is yours. Commit examples/order.txt instead.
+/order.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

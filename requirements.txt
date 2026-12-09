@@ -1,0 +1,4 @@
+# Manifest and signing-certificate inspection. Pure Python: no Android SDK
+# build-tools, no aapt. Optional - apkfleet installs without it, but loses
+# package names, skip-if-present, and the signature report.
+androguard>=4.1.0

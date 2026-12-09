@@ -1,0 +1,25 @@
+# apkfleet install order
+#
+# One glob per line, relative to the bundle root, applied in sequence.
+# "#" starts a comment. Blank lines are ignored.
+#
+# A file matched by an earlier pattern is never re-added by a later one, so a
+# catch-all at the end safely means "then everything else".
+#
+# Copy this to your bundle root as order.txt and edit.
+
+# 1. The base application.
+base/*.apk
+
+# 2. Any package the base application reads at startup. Install these before
+#    the application is first launched, not merely before the next APK.
+extensions/core-*.apk
+
+# 3. The rest of the extensions.
+extensions/*.apk
+
+# 4. Standalone applications, last.
+standalone/*.apk
+
+# 5. Anything not matched above.
+**/*.apk
