@@ -93,8 +93,9 @@
     <text x="60" y="476" font-size="12" fill="#7f94aa">adb reports success when the transfer succeeded. Whether the package is on the device afterwards is a separate question — this is the one the tool asks.</text>
 
     <!-- footer: what Android will not allow -->
-    <rect x="40" y="516" width="1120" height="64" rx="8" fill="#1a1410" stroke="#4a3520"/>
-    <text x="60" y="542" font-size="12" fill="#fbbf24" letter-spacing="1.4">CONSTRAINT</text>
-    <text x="60" y="566" font-size="12" fill="#c9b896">Android has no autorun and no silent install for unprivileged apps. Automatic installation requires root, device-owner enrollment (a factory reset), or ADB — which is already privileged. That is why this runs on the workstation and not on the handset.</text>
+    <rect x="40" y="510" width="1120" height="80" rx="8" fill="#1a1410" stroke="#4a3520"/>
+    <text x="60" y="536" font-size="12" fill="#fbbf24" letter-spacing="1.4">CONSTRAINT</text>
+    <text x="60" y="558" font-size="12" fill="#c9b896">Android has no autorun and no silent install for unprivileged apps. Automatic installation requires root, device-owner</text>
+    <text x="60" y="576" font-size="12" fill="#c9b896">enrollment (a factory reset), or ADB — which is already privileged. That is why this runs on the workstation, not the handset.</text>
   </g>
 </svg>
