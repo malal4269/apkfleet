@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img"
+     aria-label="apkfleet architecture: ordered plan resolved on the workstation, fanned out over ADB to many devices in parallel, each verified against its own package manager and logged">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="10" fill="#0f1620"/>
+
+  <g font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+
+    <!-- ── stage 1: resolve the plan ───────────────────────────── -->
+    <rect x="40" y="56" width="300" height="236" rx="8" fill="#141e2a" stroke="#27374a"/>
+    <text x="60" y="84" font-size="12" fill="#2dd4bf" letter-spacing="1.4">1 · RESOLVE THE PLAN</text>
+
+    <rect x="60" y="100" width="260" height="46" rx="6" fill="#1b2634" stroke="#2a3a4d"/>
+    <text x="76" y="121" font-size="13" fill="#e8eef5" font-family="ui-monospace,Menlo,Consolas,monospace">order.txt</text>
+    <text x="76" y="138" font-size="11" fill="#7f94aa">globs, applied in sequence</text>
+
+    <rect x="60" y="156" width="260" height="46" rx="6" fill="#1b2634" stroke="#2a3a4d"/>
+    <text x="76" y="177" font-size="13" fill="#e8eef5" font-family="ui-monospace,Menlo,Consolas,monospace">androguard</text>
+    <text x="76" y="194" font-size="11" fill="#7f94aa">package name · version · signing cert</text>
+
+    <rect x="60" y="212" width="260" height="60" rx="6" fill="#102a26" stroke="#1f5c52"/>
+    <text x="76" y="233" font-size="13" fill="#5eead4">preflight</text>
+    <text x="76" y="250" font-size="11" fill="#7f94aa">group by signer; flag the outlier</text>
+    <text x="76" y="265" font-size="11" fill="#7f94aa">that nothing else matches</text>
+
+    <!-- ── stage 2: fan out ────────────────────────────────────── -->
+    <rect x="400" y="56" width="236" height="236" rx="8" fill="#141e2a" stroke="#27374a"/>
+    <text x="420" y="84" font-size="12" fill="#2dd4bf" letter-spacing="1.4">2 · FAN OUT</text>
+    <text x="420" y="112" font-size="13" fill="#e8eef5" font-family="ui-monospace,Menlo,Consolas,monospace">ThreadPoolExecutor</text>
+    <text x="420" y="132" font-size="11" fill="#7f94aa">one worker per device, --jobs N</text>
+
+    <rect x="420" y="150" width="196" height="40" rx="6" fill="#1b2634" stroke="#2a3a4d"/>
+    <text x="436" y="168" font-size="12" fill="#e8eef5" font-family="ui-monospace,Menlo,Consolas,monospace">adb -s &lt;serial&gt; install</text>
+    <text x="436" y="183" font-size="11" fill="#7f94aa">independent per device</text>
+
+    <text x="420" y="214" font-size="11" fill="#7f94aa">skip packages already present,</text>
+    <text x="420" y="230" font-size="11" fill="#7f94aa">so an interrupted device resumes</text>
+    <text x="420" y="256" font-size="11" fill="#7f94aa">output is line-locked and</text>
+    <text x="420" y="272" font-size="11" fill="#7f94aa">prefixed with the serial</text>
+
+    <!-- ── stage 3: devices ────────────────────────────────────── -->
+    <text x="700" y="84" font-size="12" fill="#2dd4bf" letter-spacing="1.4">3 · DEVICES</text>
+    <g fill="none" stroke="#3f556e" stroke-width="1.5">
+      <rect x="700" y="100" width="92" height="56" rx="6"/>
+      <rect x="810" y="100" width="92" height="56" rx="6"/>
+      <rect x="920" y="100" width="92" height="56" rx="6"/>
+      <rect x="700" y="172" width="92" height="56" rx="6"/>
+      <rect x="810" y="172" width="92" height="56" rx="6"/>
+      <rect x="920" y="172" width="92" height="56" rx="6"/>
+    </g>
+    <g font-size="10" fill="#7f94aa" font-family="ui-monospace,Menlo,Consolas,monospace">
+      <text x="714" y="133">device 1</text><text x="824" y="133">device 2</text><text x="934" y="133">device 3</text>
+      <text x="714" y="205">device 4</text><text x="824" y="205">device 5</text><text x="934" y="205">…N</text>
+    </g>
+    <text x="700" y="256" font-size="11" fill="#7f94aa">measured: 56 s for one device,</text>
+    <text x="700" y="272" font-size="11" fill="#7f94aa">1.1 min for four — near-linear</text>
+
+    <!-- arrows across the top row -->
+    <line x1="340" y1="174" x2="396" y2="174" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+    <line x1="636" y1="174" x2="694" y2="174" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+
+    <!-- ── stage 4: verification, the part that matters ────────── -->
+    <rect x="40" y="340" width="1120" height="152" rx="8" fill="#141e2a" stroke="#1f5c52"/>
+    <text x="60" y="368" font-size="12" fill="#34d399" letter-spacing="1.4">4 · VERIFY AGAINST THE DEVICE, NOT THE EXIT CODE</text>
+
+    <rect x="60" y="384" width="300" height="56" rx="6" fill="#1b2634" stroke="#2a3a4d"/>
+    <text x="76" y="406" font-size="13" fill="#e8eef5" font-family="ui-monospace,Menlo,Consolas,monospace">adb shell pm list packages</text>
+    <text x="76" y="424" font-size="11" fill="#7f94aa">ask the device what is actually installed</text>
+
+    <rect x="400" y="384" width="300" height="56" rx="6" fill="#1b2634" stroke="#2a3a4d"/>
+    <text x="416" y="406" font-size="13" fill="#e8eef5">reconcile with the plan</text>
+    <text x="416" y="424" font-size="11" fill="#7f94aa">a package that reported Success and</text>
+    <text x="416" y="438" font-size="11" fill="#7f94aa">is absent is reported as missing</text>
+
+    <rect x="740" y="384" width="300" height="56" rx="6" fill="#1b2634" stroke="#2a3a4d"/>
+    <text x="756" y="406" font-size="13" fill="#e8eef5" font-family="ui-monospace,Menlo,Consolas,monospace">inventory.csv</text>
+    <text x="756" y="424" font-size="11" fill="#7f94aa">one appended row per device per run</text>
+
+    <line x1="360" y1="412" x2="396" y2="412" stroke="#34d399" stroke-width="1.6" marker-end="url(#ag)"/>
+    <line x1="700" y1="412" x2="736" y2="412" stroke="#34d399" stroke-width="1.6" marker-end="url(#ag)"/>
+
+    <line x1="856" y1="236" x2="856" y2="336" stroke="#34d399" stroke-width="1.6"
+          stroke-dasharray="5 4" marker-end="url(#ag)"/>
+    <text x="868" y="296" font-size="11" fill="#34d399">queried after install</text>
+
+    <text x="60" y="476" font-size="12" fill="#7f94aa">adb reports success when the transfer succeeded. Whether the package is on the device afterwards is a separate question — this is the one the tool asks.</text>
+
+    <!-- footer: what Android will not allow -->
+    <rect x="40" y="516" width="1120" height="64" rx="8" fill="#1a1410" stroke="#4a3520"/>
+    <text x="60" y="542" font-size="12" fill="#fbbf24" letter-spacing="1.4">CONSTRAINT</text>
+    <text x="60" y="566" font-size="12" fill="#c9b896">Android has no autorun and no silent install for unprivileged apps. Automatic installation requires root, device-owner enrollment (a factory reset), or ADB — which is already privileged. That is why this runs on the workstation and not on the handset.</text>
+  </g>
+</svg>

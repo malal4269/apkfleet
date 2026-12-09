@@ -1,0 +1,6 @@
+# Keep the language bar honest: docs/ is graphics and prose, not source.
+# Without this the two README SVGs read as ~24% of the repo and GitHub
+# labels the project part-SVG. Linguist excludes documentation from stats.
+docs/**            linguist-documentation
+*.svg              linguist-documentation
+examples/order.txt linguist-documentation

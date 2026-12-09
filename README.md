@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="apkfleet — ordered bulk APK installation over ADB" width="100%">
+</p>
+
 # apkfleet
 
 Install an ordered set of APKs onto one or many Android devices over ADB.
@@ -31,6 +35,18 @@ that puts the tooling on the workstation rather than on the handset.
 
 There is no zip that "runs automatically" on the device. Android has no
 autorun mechanism.
+
+## How it works
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="Architecture: the plan is resolved on the workstation, fanned out over ADB to every attached device in parallel, and each device is verified against its own package manager before anything is logged" width="100%">
+</p>
+
+The design turns on one decision: **adb reports that a transfer succeeded, which is
+not the same claim as the package being installed.** Every stage after the fan-out
+exists to close that gap — query the device's own package manager, reconcile against
+the plan, and record the result rather than the intent.
+
 
 ## Install
 
