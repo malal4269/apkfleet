@@ -134,9 +134,10 @@ cosmetic.
 - **Runs devices in parallel.** Each `adb -s <serial>` is independent and the
   slow part is per-device package-manager work, so N devices take roughly as
   long as one. Measured on a 48-APK / 794 MB bundle over USB 3: **56 s for one
-  device, 1.0 min for three in parallel.** Only the single large APK in the set
-  contended for bus bandwidth; everything behind it scaled linearly. Output is
-  line-locked and serial-prefixed.
+  device, 1.0 min for three, 1.1 min for four.** Worst-case time on the single
+  large APK was 19.9 s at three devices and 20.1 s at four — adding devices is
+  close to free until the bus actually saturates. Output is line-locked and
+  serial-prefixed.
 - **Translates adb's error codes** into what to actually do about them.
 - **Logs an inventory.** One CSV row per device per run, appended.
 - **Reports signing certificates.** Groups the set by signer so you can see at
