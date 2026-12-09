@@ -35,7 +35,6 @@ import subprocess
 import sys
 import threading
 import time
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -208,7 +207,7 @@ def inspect(apk: Apk, meta_keys: list[str]) -> None:
         pass
 
 
-def signature_report(apks: list[Apk]) -> list[str]:
+def signature_report(apks: list[Apk]) -> tuple[int, list[str]]:
     """
     Group APKs by signing certificate.
 
@@ -222,14 +221,14 @@ def signature_report(apks: list[Apk]) -> list[str]:
         if a.sig:
             groups.setdefault(a.sig, []).append(a)
     if not groups:
-        return []
+        return 0, []
 
     lines = [f"{len(groups)} distinct signing certificate(s):"]
     for sig, members in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         lines.append(f"  {sig[:16]}...  {len(members):>3} APK(s)")
         if len(members) == 1:
             lines.append(f"       only: {members[0].path.name}")
-    return lines
+    return len(groups), lines
 
 
 # ------------------------------------------------------------------- devices
@@ -476,12 +475,11 @@ def main() -> int:
         for w in a.warnings:
             say(f"     {C.YELLOW}! {w}{C.OFF}")
 
-    report = signature_report(apks)
+    distinct, report = signature_report(apks)
     if report:
         say("")
         for line in report:
             say(f"{C.DIM}{line}{C.OFF}")
-        distinct = int(report[0].split()[0])
         if args.expect_single_signer and distinct > 1:
             die(f"--expect-single-signer: found {distinct} signing certificates")
 
