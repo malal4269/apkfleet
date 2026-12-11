@@ -26,6 +26,11 @@ logged to inventory.csv
 
 ## Why
 
+<p align="center">
+  <img src="docs/poster.svg" alt="By hand, 48 packages across 30 handsets means 1,440 confirmation taps. With apkfleet it is one command, six devices at a time, verified on every device. Measured: 56 s for one device, 1.1 min for four in parallel, zero install failures across 14 handsets." width="100%">
+</p>
+
+
 Android will not let an ordinary app install other apps silently. An app can
 queue installs, but the system shows a confirmation sheet per APK. Automatic
 installation needs root, device-owner/MDM enrollment (which requires a factory
